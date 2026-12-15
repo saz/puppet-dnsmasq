@@ -19,12 +19,12 @@ describe 'dnsmasq::conf' do
         let(:params) { { content: 'foo=bar' } }
 
         it do
-          is_expected.to contain_file('/etc/dnsmasq.d/10-example').
-            with_ensure('present').
-            with_content('foo=bar').
-            with_source(nil).
-            with_validate_cmd(%r{/usr/sbin/dnsmasq}).
-            that_notifies('Class[dnsmasq::service]')
+          is_expected.to contain_file('/etc/dnsmasq.d/10-example')
+            .with_ensure('present')
+            .with_content('foo=bar')
+            .with_source(nil)
+            .with_validate_cmd(%r{/usr/sbin/dnsmasq})
+            .that_notifies('Class[dnsmasq::service]')
         end
       end
 
@@ -32,9 +32,9 @@ describe 'dnsmasq::conf' do
         let(:params) { { source: 'puppet:///modules/profiles/example.conf' } }
 
         it do
-          is_expected.to contain_file('/etc/dnsmasq.d/10-example').
-            with_content(nil).
-            with_source('puppet:///modules/profiles/example.conf')
+          is_expected.to contain_file('/etc/dnsmasq.d/10-example')
+            .with_content(nil)
+            .with_source('puppet:///modules/profiles/example.conf')
         end
       end
 
