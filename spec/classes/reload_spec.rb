@@ -14,7 +14,7 @@ describe 'dnsmasq::reload' do
 
         it do
           is_expected.to contain_exec('dnsmasq_reload')
-            .with_command('/usr/bin/systemctl reload dnsmasq')
+            .with_command('/usr/bin/systemctl reload-or-restart dnsmasq')
             .with_path(['/usr/bin', '/usr/sbin'])
             .with_refreshonly(true)
         end

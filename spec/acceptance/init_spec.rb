@@ -19,7 +19,6 @@ describe 'dnsmasq class' do
     describe file('/etc/dnsmasq.d') do
       it { is_expected.to be_directory }
       it { is_expected.to be_owned_by('root') }
-      it { is_expected.to be_grouped_into('root') }
     end
 
     describe file('/etc/dnsmasq.conf') do

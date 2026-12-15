@@ -143,7 +143,7 @@ Data type: `String[1]`
 
 Command to execute when dnsmasq configuration reload is required.
 
-Default value: `"/usr/bin/systemctl reload ${service_name}"`
+Default value: `"/usr/bin/systemctl reload-or-restart ${service_name}"`
 
 ##### <a name="-dnsmasq--service_control"></a>`service_control`
 
