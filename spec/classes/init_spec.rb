@@ -15,23 +15,23 @@ describe 'dnsmasq' do
         it { is_expected.to contain_package('dnsmasq').with_ensure('installed') }
 
         it do
-          is_expected.to contain_file('/etc/dnsmasq.d').
-            with_ensure('directory').
-            without_recurse.
-            without_purge.
-            without_force
+          is_expected.to contain_file('/etc/dnsmasq.d')
+            .with_ensure('directory')
+            .without_recurse
+            .without_purge
+            .without_force
         end
 
         it do
-          is_expected.to contain_file('/etc/dnsmasq.conf').
-            with_validate_cmd('/usr/sbin/dnsmasq --test --conf-file=%').
-            with_content(%r{^conf-dir=/etc/dnsmasq.d})
+          is_expected.to contain_file('/etc/dnsmasq.conf')
+            .with_validate_cmd('/usr/sbin/dnsmasq --test --conf-file=%')
+            .with_content(%r{^conf-dir=/etc/dnsmasq.d})
         end
 
         it do
-          is_expected.to contain_service('dnsmasq').
-            with_ensure('running').
-            with_enable(true)
+          is_expected.to contain_service('dnsmasq')
+            .with_ensure('running')
+            .with_enable(true)
         end
 
         it { is_expected.to have_dnsmasq__conf_resource_count(0) }
@@ -118,23 +118,23 @@ describe 'dnsmasq' do
                 prio: 23,
                 source: 'puppet:///bar.conf',
               },
-            }
+            },
           }
         end
 
         it do
-          is_expected.to contain_dnsmasq__conf('foo.conf').
-            with_ensure('present').
-            with_source(nil).
-            with_content('foo=bar')
+          is_expected.to contain_dnsmasq__conf('foo.conf')
+            .with_ensure('present')
+            .with_source(nil)
+            .with_content('foo=bar')
         end
 
         it do
-          is_expected.to contain_dnsmasq__conf('bar.conf').
-            with_ensure('absent').
-            with_prio(23).
-            with_source('puppet:///bar.conf').
-            with_content(nil)
+          is_expected.to contain_dnsmasq__conf('bar.conf')
+            .with_ensure('absent')
+            .with_prio(23)
+            .with_source('puppet:///bar.conf')
+            .with_content(nil)
         end
       end
 
@@ -152,19 +152,19 @@ describe 'dnsmasq' do
                 prio: 23,
                 ensure: 'absent',
               },
-            }
+            },
           }
         end
 
         it { is_expected.to contain_dnsmasq__dhcp_host('foo').with_mac('0a:1b:2c:3d:4e:5f') }
 
         it do
-          is_expected.to contain_dnsmasq__dhcp_host('bar').
-            with_hostname('barbar').
-            with_mac('0a:1b:2c:3d:4e:60').
-            with_ip('1.2.3.4').
-            with_prio(23).
-            with_ensure('absent')
+          is_expected.to contain_dnsmasq__dhcp_host('bar')
+            .with_hostname('barbar')
+            .with_mac('0a:1b:2c:3d:4e:60')
+            .with_ip('1.2.3.4')
+            .with_prio(23)
+            .with_ensure('absent')
         end
       end
 
@@ -182,19 +182,19 @@ describe 'dnsmasq' do
                 mac: '0a:1b:2c:3d:4e:5f',
                 ensure: 'absent',
               },
-            }
+            },
           }
         end
 
         it { is_expected.to contain_dnsmasq__host('foo').with_ip('1.2.3.4') }
 
         it do
-          is_expected.to contain_dnsmasq__host('bar').
-            with_ip('2.3.4.5').
-            with_hostname('barbar').
-            with_aliases('bar1 bar2').
-            with_mac('0a:1b:2c:3d:4e:5f').
-            with_ensure('absent')
+          is_expected.to contain_dnsmasq__host('bar')
+            .with_ip('2.3.4.5')
+            .with_hostname('barbar')
+            .with_aliases('bar1 bar2')
+            .with_mac('0a:1b:2c:3d:4e:5f')
+            .with_ensure('absent')
         end
       end
     end

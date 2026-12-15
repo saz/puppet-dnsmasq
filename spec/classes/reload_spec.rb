@@ -13,10 +13,10 @@ describe 'dnsmasq::reload' do
         let(:pre_condition) { 'include dnsmasq' }
 
         it do
-          is_expected.to contain_exec('dnsmasq_reload').
-            with_command('/usr/bin/systemctl reload dnsmasq').
-            with_path(['/usr/bin', '/usr/sbin']).
-            with_refreshonly(true)
+          is_expected.to contain_exec('dnsmasq_reload')
+            .with_command('/usr/bin/systemctl reload dnsmasq')
+            .with_path(['/usr/bin', '/usr/sbin'])
+            .with_refreshonly(true)
         end
       end
 
@@ -31,10 +31,10 @@ describe 'dnsmasq::reload' do
         end
 
         it do
-          is_expected.to contain_exec('dnsmasq_reload').
-            with_command('service dnsmasq reload').
-            with_path('/usr/local/bin:/usr/local/sbin').
-            with_refreshonly(true)
+          is_expected.to contain_exec('dnsmasq_reload')
+            .with_command('service dnsmasq reload')
+            .with_path('/usr/local/bin:/usr/local/sbin')
+            .with_refreshonly(true)
         end
       end
 

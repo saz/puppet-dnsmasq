@@ -16,11 +16,11 @@ describe 'dnsmasq::host' do
       let(:conf_title) { "dnsmasq::hosts #{title} #{ip}" }
 
       it do
-        expect(exported_resources).to contain_file_line(conf_title).
-          with_ensure('present').
-          with_path('/etc/hosts').
-          with_line("#{ip} #{title}").
-          with_tag('dnsmasq-host')
+        expect(exported_resources).to contain_file_line(conf_title)
+          .with_ensure('present')
+          .with_path('/etc/hosts')
+          .with_line("#{ip} #{title}")
+          .with_tag('dnsmasq-host')
       end
 
       it { expect(exported_resources).to have_file_line_resource_count(1) }
@@ -51,11 +51,11 @@ describe 'dnsmasq::host' do
 
         it do
           mac_upcase = mac.upcase
-          expect(exported_resources).to contain_file_line("dnsmasq::ethers #{title} #{mac_upcase}").
-            with_ensure('present').
-            with_path('/etc/ethers').
-            with_line("#{mac_upcase} #{ip}").
-            with_tag('dnsmasq-host')
+          expect(exported_resources).to contain_file_line("dnsmasq::ethers #{title} #{mac_upcase}")
+            .with_ensure('present')
+            .with_path('/etc/ethers')
+            .with_line("#{mac_upcase} #{ip}")
+            .with_tag('dnsmasq-host')
         end
 
         it { expect(exported_resources).to contain_file_line(conf_title).with_line("#{ip} #{title}") }
@@ -65,9 +65,9 @@ describe 'dnsmasq::host' do
 
           it do
             mac_upcase = mac.upcase
-            expect(exported_resources).to contain_file_line("dnsmasq::ethers #{title} #{mac_upcase}").
-              with_ensure('absent').
-              with_line("#{mac_upcase} #{ip}")
+            expect(exported_resources).to contain_file_line("dnsmasq::ethers #{title} #{mac_upcase}")
+              .with_ensure('absent')
+              .with_line("#{mac_upcase} #{ip}")
           end
 
           it { expect(exported_resources).to contain_file_line(conf_title).with_line("#{ip} #{title}").with_ensure('absent') }
