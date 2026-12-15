@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 Each new release typically also includes the latest modulesync defaults.
 These should not affect the functionality of the module.
 
+## [v4.0.0](https://github.com/saz/puppet-dnsmasq/tree/v4.0.0) (2026-12-15)
+
+[Full Changelog](https://github.com/saz/puppet-dnsmasq/compare/v3.0.0...v4.0.0)
+
+**Breaking changes:**
+
+- drop EOL Debian and Ubuntu OS [\#54](https://github.com/saz/puppet-dnsmasq/pull/54) ([saz](https://github.com/saz))
+
+**Implemented enhancements:**
+
+- Add acceptance tests [\#55](https://github.com/saz/puppet-dnsmasq/pull/55) ([saz](https://github.com/saz))
+- add support for openvox 9 [\#53](https://github.com/saz/puppet-dnsmasq/pull/53) ([saz](https://github.com/saz))
+- Add Ubuntu 26.04 support [\#51](https://github.com/saz/puppet-dnsmasq/pull/51) ([mpdude](https://github.com/mpdude))
+
 ## [v3.0.0](https://github.com/saz/puppet-dnsmasq/tree/v3.0.0) (2025-10-17)
 
 [Full Changelog](https://github.com/saz/puppet-dnsmasq/compare/v2.0.0...v3.0.0)
