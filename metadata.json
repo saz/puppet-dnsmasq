@@ -71,5 +71,10 @@
       "version_requirement": ">= 8.19.0 < 10.0.0"
     }
   ],
-  "dependencies": []
+  "dependencies": [
+    {
+      "name": "puppetlabs/stdlib",
+      "version_requirement": ">= 4.25.1 < 11.0.0"
+    }
+  ]
 }

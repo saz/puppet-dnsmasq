@@ -46,7 +46,7 @@ class dnsmasq (
   Enum['running', 'stopped'] $service_ensure   = 'running',
   Boolean                    $service_enable   = true,
   String[1]                  $service_name     = 'dnsmasq',
-  String[1]                  $reload_command   = "/usr/bin/systemctl reload ${service_name}",
+  String[1]                  $reload_command   = "/usr/bin/systemctl reload-or-restart ${service_name}",
   # Resource hashes
   Hash[String[1], Dnsmasq::Params::Conf]      $configs_hash    = {},
   Hash[String[1], Dnsmasq::Params::Dhcp_host] $dhcp_hosts_hash = {},
