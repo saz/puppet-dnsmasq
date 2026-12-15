@@ -488,4 +488,3 @@ Struct[{
   Optional[ensure]   => Enum['absent', 'present'],
 }]
 ```
-
